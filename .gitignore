@@ -1,0 +1,10 @@
+# User data: databases created at runtime
+databases/*
+!databases/.gitkeep
+
+# Editor and OS files
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store
