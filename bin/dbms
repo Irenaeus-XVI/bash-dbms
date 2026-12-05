@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# dbms - entry point of the Bash DBMS.
+
+# Resolve the project root so the script works from any directory.
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+readonly PROJECT_ROOT
+readonly DB_ROOT="$PROJECT_ROOT/databases"
+
+source "$PROJECT_ROOT/lib/utils.sh"
+source "$PROJECT_ROOT/lib/main_menu.sh"
+
+main_menu
