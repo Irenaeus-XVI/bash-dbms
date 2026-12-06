@@ -12,7 +12,7 @@ main_menu() {
             case $REPLY in
                 1) create_database ;;
                 2) list_databases ;;
-                3) print_warning "Connect To Database: not implemented yet" ;;
+                3) connect_database ;;
                 4) drop_database ;;
                 5) echo "Goodbye!"; return 0 ;;
                 *) print_error "Invalid option: $REPLY" ;;

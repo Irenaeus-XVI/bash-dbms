@@ -9,6 +9,7 @@ readonly DB_ROOT="$PROJECT_ROOT/databases"
 source "$PROJECT_ROOT/lib/utils.sh"
 source "$PROJECT_ROOT/lib/validation.sh"
 source "$PROJECT_ROOT/lib/database.sh"
+source "$PROJECT_ROOT/lib/db_menu.sh"
 source "$PROJECT_ROOT/lib/main_menu.sh"
 
 main_menu
