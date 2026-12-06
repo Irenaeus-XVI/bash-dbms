@@ -14,8 +14,8 @@ db_menu() {
         echo "===== Database: $CURRENT_DB ====="
         select choice in "${options[@]}"; do
             case $REPLY in
-                1) print_warning "Create Table: not implemented yet" ;;
-                2) print_warning "List Tables: not implemented yet" ;;
+                1) create_table ;;
+                2) list_tables ;;
                 3) print_warning "Drop Table: not implemented yet" ;;
                 4) print_warning "Insert: not implemented yet" ;;
                 5) print_warning "Select: not implemented yet" ;;
