@@ -16,3 +16,10 @@ print_warning() { echo "${COLOR_YELLOW}! $1${COLOR_RESET}"; }
 pause() {
     read -r -p "Press Enter to continue..."
 }
+
+# Path helpers for the currently connected database.
+table_meta() { echo "$DB_ROOT/$CURRENT_DB/$1.meta"; }
+table_data() { echo "$DB_ROOT/$CURRENT_DB/$1.data"; }
+
+# table_exists NAME - succeeds if the table's meta file exists.
+table_exists() { [[ -f "$(table_meta "$1")" ]]; }
