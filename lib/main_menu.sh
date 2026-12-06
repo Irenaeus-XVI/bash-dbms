@@ -13,7 +13,7 @@ main_menu() {
                 1) create_database ;;
                 2) list_databases ;;
                 3) print_warning "Connect To Database: not implemented yet" ;;
-                4) print_warning "Drop Database: not implemented yet" ;;
+                4) drop_database ;;
                 5) echo "Goodbye!"; return 0 ;;
                 *) print_error "Invalid option: $REPLY" ;;
             esac
