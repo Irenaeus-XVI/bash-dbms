@@ -80,3 +80,33 @@ list_tables() {
     echo "Tables in '$CURRENT_DB':"
     printf '  - %s\n' "${tables[@]}"
 }
+
+drop_table() {
+    local table confirm
+
+    read -r -p "Table name to drop: " table
+
+    if ! is_valid_name "$table"; then
+        print_error "Inalid table name."
+        return 1
+    fi
+
+    if ! table_exists "$table"; then
+        print_error "Table '$table' does not exist."
+        return 1
+    fi
+
+
+    read -r -p "Delete table '$table' and ALL its data? [y/N]: " confirm
+
+    if [[ $confirm == [Yy] ]]; then
+        if rm "$(table_meta "$table")" "$(table_data "$table")"; then
+            print_success "Table '$table' dropped."
+        else
+            print_error "Could not drop table '$table'."
+            return 1
+        fi
+    else
+        print_warning "Drop cancelled."
+    fi
+}
