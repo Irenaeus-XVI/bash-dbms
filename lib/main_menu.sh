@@ -10,8 +10,8 @@ main_menu() {
         echo "===== Bash DBMS ====="
         select choice in "${options[@]}"; do
             case $REPLY in
-                1) print_warning "Create Database: not implemented yet" ;;
-                2) print_warning "List Databases: not implemented yet" ;;
+                1) create_database ;;
+                2) list_databases ;;
                 3) print_warning "Connect To Database: not implemented yet" ;;
                 4) print_warning "Drop Database: not implemented yet" ;;
                 5) echo "Goodbye!"; return 0 ;;
