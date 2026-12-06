@@ -40,3 +40,33 @@ list_databases() {
     echo "Databases:"
     printf '  - %s\n' "${dbs[@]}"
 }
+
+drop_database() {
+    local name
+    local confirm
+
+    read -r -p "Database name to drop: " name
+
+    if ! is_valid_name "$name"; then
+        print_error "Invalid name."
+        return 1
+    fi
+
+    if [[ ! -d "$DB_ROOT/$name" ]]; then
+        print_error "Database '$name' does not exist."
+        return 1
+    fi
+
+    read -r -p "Delete '$name' and ALL its tables? This cannot be undone. [y/N]: " confirm
+
+    if [[ $confirm == [Yy] ]]; then
+        if rm -r "$DB_ROOT/$name"; then
+            print_success "Database '$name' dropped."
+        else
+            print_error "Could not drop database '$name'."
+            return 1
+        fi
+    else
+        print_warning "Drop cancelled."
+    fi
+}
