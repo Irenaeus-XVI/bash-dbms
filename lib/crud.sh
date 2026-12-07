@@ -99,6 +99,7 @@ select_from_table() {
 
     }' "$data"
 
+    print_success "Number of rows: $(wc -l < "$data")"
 }
 
 
