@@ -10,6 +10,7 @@ source "$PROJECT_ROOT/lib/utils.sh"
 source "$PROJECT_ROOT/lib/validation.sh"
 source "$PROJECT_ROOT/lib/database.sh"
 source "$PROJECT_ROOT/lib/table.sh"
+source "$PROJECT_ROOT/lib/crud.sh"
 source "$PROJECT_ROOT/lib/db_menu.sh"
 source "$PROJECT_ROOT/lib/main_menu.sh"
 
