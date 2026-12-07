@@ -2,7 +2,8 @@
 # crud.sh - row-level operations: insert, select, update, delete.
 
 insert_into_table() {
-    local table line col type key
+    local table line col type key value data
+    local pos=0
     local row=""
 
     read -r -p "Table name: " table
@@ -17,11 +18,16 @@ insert_into_table() {
         return 1
     fi
 
+    data=$(table_data "$table")
+
     for line in $(cat "$(table_meta "$table")"); do
+        pos=$((pos + 1))
         col=$(echo "$line" | cut -d: -f1)
         type=$(echo "$line" | cut -d: -f2)
+        key =$(echo "$line" | cut -d: -f3)
 
         read -r -p "$col ($type): " value
+
 
         if ! is_valid_value "$value"; then
             print_error "Value must not be empty or contain ':'."
@@ -33,6 +39,12 @@ insert_into_table() {
             print_error "'$col' must be a non-negative integer."
             return 1
         fi
+
+        if [[ $key == pk ]] && ! is_unique_in_column "$data" "$pos" "$value"; then
+            return 1
+        fi
+
+
 
         if [[ -z $row ]]; then
             row="$value"
