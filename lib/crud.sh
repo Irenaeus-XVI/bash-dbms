@@ -24,7 +24,7 @@ insert_into_table() {
         pos=$((pos + 1))
         col=$(echo "$line" | cut -d: -f1)
         type=$(echo "$line" | cut -d: -f2)
-        key =$(echo "$line" | cut -d: -f3)
+        key=$(echo "$line" | cut -d: -f3)
 
         read -r -p "$col ($type): " value
 
@@ -41,6 +41,7 @@ insert_into_table() {
         fi
 
         if [[ $key == pk ]] && ! is_unique_in_column "$data" "$pos" "$value"; then
+            print_error "Primary key '$value' already exists."
             return 1
         fi
 
