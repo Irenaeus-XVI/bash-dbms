@@ -23,3 +23,8 @@ table_data() { echo "$DB_ROOT/$CURRENT_DB/$1.data"; }
 
 # table_exists NAME - succeeds if the table's meta file exists.
 table_exists() { [[ -f "$(table_meta "$1")" ]]; }
+
+# pk_position TABLE - prints the column number of the primary key.
+pk_position() {
+    awk -F: '$3 == "pk" { print NR }' "$(table_meta "$1")"
+}
