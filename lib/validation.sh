@@ -20,3 +20,19 @@ is_valid_int() {
 is_valid_value() {
     [[ -n $1 && $1 != *:* ]]
 }
+
+# is_unique_in_column FILE POSITION VALUE
+# Succeeds if VALUE does not already appear in column POSITION of FILE.
+is_unique_in_column() {
+    local file=$1
+    local pos=$2
+    local value=$3
+    local existing
+
+    for existing in $(cut -d: -f"$pos" "$file"); do
+        if [[ $existing == "$value" ]]; then
+            return 1
+        fi
+    done
+    return 0
+}
