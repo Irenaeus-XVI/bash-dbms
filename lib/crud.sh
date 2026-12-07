@@ -57,3 +57,52 @@ insert_into_table() {
     echo "$row" >> "$(table_data "$table")"
     print_success "Row inserted."
 }
+
+
+select_from_table() {
+
+    local table meta data
+
+
+    read -r -p "Table name: " table
+
+
+    if ! is_valid_name "$table"; then
+        print_error "Invalid table name."
+        return 1
+    fi
+
+    if ! table_exists "$table"; then
+        print_error "Table '$table' does not exist."
+        return 1
+    fi
+
+    meta=$(table_meta "$table")
+    data=$(table_data "$table")
+
+
+    awk -F: '{
+        if (NR > 1)
+            header = header " | " 
+            header = header $1
+    }
+    END { print header }' "$meta"
+
+    echo "----------------------------------------"
+
+
+    awk -F: '{
+        line = $1
+        for (i = 2; i <=NF; i++)
+            line = line " | " $i
+        print line 
+
+    }' "$data"
+
+}
+
+
+
+
+
+
