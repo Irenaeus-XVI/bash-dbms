@@ -17,7 +17,7 @@ db_menu() {
                 1) create_table ;;
                 2) list_tables ;;
                 3) drop_table ;;
-                4) print_warning "Insert: not implemented yet" ;;
+                4) insert_into_table ;;
                 5) print_warning "Select: not implemented yet" ;;
                 6) print_warning "Delete: not implemented yet" ;;
                 7) print_warning "Update: not implemented yet" ;;

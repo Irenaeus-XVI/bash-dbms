@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# crud.sh - row-level operations: insert, select, update, delete.
+
+insert_into_table() {
+    local table line col type key value data
+    local pos=0
+    local row=""
+
+    read -r -p "Table name: " table
+
+    if ! is_valid_name "$table"; then
+        print_error "Invalid table name."
+        return 1
+    fi
+
+    if ! table_exists "$table"; then
+        print_error "Table '$table' does not exists."
+        return 1
+    fi
+
+    data=$(table_data "$table")
+
+    for line in $(cat "$(table_meta "$table")"); do
+        pos=$((pos + 1))
+        col=$(echo "$line" | cut -d: -f1)
+        type=$(echo "$line" | cut -d: -f2)
+        key=$(echo "$line" | cut -d: -f3)
+
+        read -r -p "$col ($type): " value
+
+
+        if ! is_valid_value "$value"; then
+            print_error "Value must not be empty or contain ':'."
+            return 1
+        fi
+
+
+        if [[ $type == int ]] && ! is_valid_int "$value"; then
+            print_error "'$col' must be a non-negative integer."
+            return 1
+        fi
+
+        if [[ $key == pk ]] && ! is_unique_in_column "$data" "$pos" "$value"; then
+            print_error "Primary key '$value' already exists."
+            return 1
+        fi
+
+
+
+        if [[ -z $row ]]; then
+            row="$value"
+        else
+            row="$row:$value"
+        fi
+    done
+
+    echo "$row" >> "$(table_data "$table")"
+    print_success "Row inserted."
+}
