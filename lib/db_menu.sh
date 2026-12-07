@@ -19,7 +19,7 @@ db_menu() {
                 3) drop_table ;;
                 4) insert_into_table ;;
                 5) select_from_table ;;
-                6) print_warning "Delete: not implemented yet" ;;
+                6) delete_from_table ;;
                 7) print_warning "Update: not implemented yet" ;;
                 8) CURRENT_DB=""; return 0 ;;
                 *) print_error "Invalid option: $REPLY" ;;
