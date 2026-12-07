@@ -23,6 +23,17 @@ insert_into_table() {
 
         read -r -p "$col ($type): " value
 
+        if ! is_valid_value "$value"; then
+            print_error "Value must not be empty or contain ':'."
+            return 1
+        fi
+
+
+        if [[ $type == int ]] && ! is_valid_int "$value"; then
+            print_error "'$col' must be a non-negative integer."
+            return 1
+        fi
+
         if [[ -z $row ]]; then
             row="$value"
         else
