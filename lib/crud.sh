@@ -103,7 +103,36 @@ select_from_table() {
 }
 
 
+delete_from_table() {
+    local table value pos data tmp
 
+    read -r -p "Table name: " table
 
+    if ! is_valid_name "$table"; then
+        print_error "Invalid table name."
+        return 1
+    fi
+    if ! table_exists "$table"; then
+        print_error "Table '$table' does not exist."
+        return 1
+    fi
 
+    read -r -p "Primary key value to delete: " value
 
+    if ! is_valid_value "$value"; then
+        print_error "Value must not be empty or contain ':'."
+        return 1
+    fi
+
+    pos=$(pk_position "$table")
+    data=$(table_data "$table")
+
+    if is_unique_in_column "$data" "$pos" "$value"; then
+        print_error "No row with primary key '$value'."
+        return 1
+    fi
+
+    tmp="$data.tmp"
+    awk -F: -v p="$pos" -v v="$value" '$p != v' "$data" > "$tmp" && mv "$tmp" "$data"
+    print_success "Row deleted."
+}
