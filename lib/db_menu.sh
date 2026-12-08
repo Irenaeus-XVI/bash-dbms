@@ -20,7 +20,7 @@ db_menu() {
                 4) insert_into_table ;;
                 5) select_from_table ;;
                 6) delete_from_table ;;
-                7) print_warning "Update: not implemented yet" ;;
+                7) update_table ;;
                 8) CURRENT_DB=""; return 0 ;;
                 *) print_error "Invalid option: $REPLY" ;;
             esac
