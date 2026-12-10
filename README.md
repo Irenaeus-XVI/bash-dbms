@@ -1,37 +1,107 @@
 # bash-dbms
 
-A command-line database managment system built in pure bash.
-
->🚧 **Work in progress.** Built as part of the ITI Shell Scripting course.
+A command-line database management system built in pure Bash.
+Built as part of the ITI Shell Scripting course.
 
 ## Overview
 
-`bash-dbms` stores databases as directories and tables as plain-text files,and exposes them through an interactive menu-driven interface.
+`bash-dbms` stores each database as a directory and each table as plain-text
+files, and exposes everything through an interactive, menu-driven interface.
 
-## Planned Features
+## Requirements
 
-**Main menu**
+- Bash 4 or newer
+- `sed`, `awk`, `cut`, `tput` (available on any standard Linux system)
+
+## Getting Started
+
+```bash
+git clone https://github.com/Irenaeus-XVI/bash-dbms.git
+cd bash-dbms
+mkdir -p databases
+chmod +x bin/dbms
+./bin/dbms
+```
+
+## Features
+
+### Main menu
+
 - Create database
 - List databases
 - Connect to database
 - Drop database
 
-**Database menu**
+### Database menu
+
 - Create table
 - List tables
 - Drop table
 - Insert into table
 - Select from table
-- Delete from table
-- Update table
+- Delete from table (by primary key)
+- Update table (by primary key)
 
-**Under the hood**
-- Datatype validation on insert and update
-- Primary key enforcement
+### Rules enforced
 
-## Status
+- Names must start with a letter or underscore, then letters, digits or `_`.
+- Supported types: `int` (non-negative numbers only) and `string`.
+- Every table has exactly one primary key, and it must be unique.
+- Values cannot be empty or contain `:` (the field separator).
+- Dropping a database or a table asks for confirmation first.
 
-Project setup. Features are being added step by step; see the commit history.
+## Data Storage
+
+```
+databases/
+└── ITI/                 <- a database (directory)
+    ├── students.meta    <- table schema
+    └── students.data    <- table rows
+```
+
+`students.meta` has one line per column, in the form `name:type:pk`
+(the last field is empty for non-key columns):
+
+```
+id:int:pk
+name:string:
+age:int:
+```
+
+`students.data` has one row per line, with fields separated by `:`:
+
+```
+1:IRENAEUS:24
+2:mona:21
+```
+
+## Screenshots
+
+| Main menu | Database menu |
+|-----------|---------------|
+| ![Main menu](docs/screenshots/main-menu.png) | ![Database menu](docs/screenshots/db-menu.png) |
+
+| Create table | Select from table |
+|--------------|-------------------|
+| ![Create table](docs/screenshots/create-table.png) | ![Select](docs/screenshots/select.png) |
+
+## Project Structure
+
+```
+bin/dbms             entry point
+lib/utils.sh         colors, messages, path helpers
+lib/validation.sh    name, value and uniqueness checks
+lib/database.sh      create, list, drop, connect database
+lib/table.sh         create, list, drop table
+lib/crud.sh          insert, select, delete, update
+lib/db_menu.sh       menu shown after connecting
+lib/main_menu.sh     top-level menu
+databases/           user data (ignored by git)
+```
+
+## Documentation
+
+See [docs/architecture.md](docs/architecture.md) for how the pieces fit together.
 
 ## License
 
