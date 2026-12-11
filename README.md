@@ -31,7 +31,7 @@ chmod +x bin/dbms
 - List databases
 - Connect to database
 - Drop database
-
+- SQL mode (type SQL commands instead of using the menus)
 ### Database menu
 
 - Create table
@@ -49,6 +49,29 @@ chmod +x bin/dbms
 - Every table has exactly one primary key, and it must be unique.
 - Values cannot be empty or contain `:` (the field separator).
 - Dropping a database or a table asks for confirmation first.
+
+## SQL Mode
+
+Choose **SQL Mode** from the main menu to type SQL commands instead of using
+the menus. Keywords are case-insensitive and a trailing `;` is optional.
+
+```
+SHOW DATABASES
+CREATE DATABASE school
+USE school
+CREATE TABLE students (id int pk, name string, age int)
+INSERT INTO students VALUES (1, ali, 20)
+SELECT * FROM students WHERE name = ali
+UPDATE students SET age = 21 WHERE id = 1
+DELETE FROM students WHERE id = 1
+DROP TABLE students
+DROP DATABASE school
+```
+
+The same validation rules apply as in the menus (names, `int` and `string`
+types, unique primary key). Limitations: values cannot contain spaces,
+`SELECT` supports `*` only, `WHERE` takes one condition with `=`, and
+`UPDATE` and `DELETE` require a `WHERE`. Type `exit` to leave SQL mode.
 
 ## Data Storage
 
@@ -84,6 +107,10 @@ age:int:
 | Create table | Select from table |
 |--------------|-------------------|
 | ![Create table](docs/screenshots/create-table.png) | ![Select](docs/screenshots/select.png) |
+
+| SQL mode |
+|----------|
+| ![SQL mode](docs/screenshots/sql-mode.png) |
 
 ## Project Structure
 
