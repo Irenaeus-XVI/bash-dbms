@@ -2,7 +2,7 @@
 # main_menu.sh - the top-level menu shown at startup.
 
 main_menu() {
-    local options=("Create Database" "List Databases" "Connect To Database" "Drop Database" "Exit")
+    local options=("Create Database" "List Databases" "Connect To Database" "Drop Database" "SQL Mode" "Exit")
 
     PS3="Choose an option: "
     while true; do
@@ -14,7 +14,8 @@ main_menu() {
                 2) list_databases ;;
                 3) connect_database ;;
                 4) drop_database ;;
-                5) echo "Goodbye!"; return 0 ;;
+                5) sql_mode ;;
+                6) echo "Goodbye!"; return 0 ;;
                 *) print_error "Invalid option: $REPLY" ;;
             esac
             pause
@@ -22,4 +23,3 @@ main_menu() {
         done
     done
 }
-
